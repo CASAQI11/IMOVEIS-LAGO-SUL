@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa QI 11 Lago Sul</title>
+<meta name="claude:search" content="Site de divulgação de uma casa residencial à venda no Lago Sul, Brasília, com imagens renderizadas, descritivo dos ambientes, galeria com ampliação, plantas baixas humanizadas ampliáveis com lista de ambientes e ficha técnica. Inclui uma área de apoio para corretores com textos prontos para copiar e imagens em alta. Parece um folheto imobiliário de alto padrão em tons de madeira e verde.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;700&family=Fraunces:opsz,wght@9..144,300;9..144,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion, hushed and elegant: a high-end house for sale
+   IDEA   an architect's sales monograph, the house's own materials as page colour
+   PICTURE the renders themselves, full-bleed façade first, then the spiral stair
+   COLOUR warm white ground, walnut ink and bands, travertine sand, leaf green accent
+   TYPE   Fraunces light for titles, Hanken Grotesk for text
+   LAYOUT full-bleed hero with title in the lower-left; bands alternate picture and text; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#fbf9f6,#15110e);--ink:light-dark(#241c16,#efe7dd);--mute:light-dark(#6f6257,#b3a597);--wood:light-dark(#5b3e29,#3a281b);--sand:light-dark(#ece3d6,#241d17);--leaf:light-dark(#2e5a3d,#86b893);--line:light-dark(#e2d8ca,#3a3029)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:300;letter-spacing:-.02em;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(30px,4vw,46px)}
+h3{font-size:24px;font-weight:400}
+p{margin:0 0 1em}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:62ch}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--leaf);outline-offset:3px}
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);max-width:none}
+.brand{font-family:Fraunces,serif;font-size:19px;text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font-size:15px;padding:10px 12px;border-radius:999px;color:var(--mute)}
+.links a:hover{background:var(--sand);color:var(--ink)}
+.links a.cta{background:var(--wood);color:#f6efe6}
+.nav{transition:box-shadow .3s}.nav.sc{box-shadow:0 6px 24px rgba(30,20,10,.08)}
+@media(max-width:700px){.brand{display:none}.links{margin-left:0}}
+</style>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="#topo">Casa QI 11</a>
+  <div class="links">
+    <a href="#casa">A casa</a><a href="#ambientes">Ambientes</a><a href="#tour-360">360°</a><a href="#galeria">Galeria</a><a href="#plantas">Plantas</a><a href="#ficha">Ficha técnica</a><a href="#projeto-execucao">Projeto e execução</a><a class="cta" href="#corretores">Corretores</a>
+  </div>
+</div></nav>
+
+<style>
+.hero{position:relative;min-height:min(88svh,860px);display:grid;align-items:end;color:#fff;background:#2a2019}
+.hero .sl{position:absolute;inset:0;overflow:hidden}
+.hero .sl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;opacity:0;transform:scale(1.12);transition:opacity 1.6s ease}
+.hero .sl img.on{opacity:1;animation:kb 9s linear forwards}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1.0)}}
+.hero h1 span{display:inline-block;opacity:0;transform:translateY(40px);animation:up 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d)}
+.hero .fa{opacity:0;animation:up 1s ease forwards;animation-delay:var(--d)}
+@keyframes up{to{opacity:1;transform:none}}
+.dots{display:flex;gap:10px;margin-top:26px;align-items:center}
+.dots button{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+.dots i{display:block;width:34px;height:2px;background:rgba(255,255,255,.35);position:relative;overflow:hidden}
+.dots i::after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.dots button.on i::after{animation:bar 6.5s linear forwards}
+@keyframes bar{to{transform:scaleX(1)}}
+.dots small{margin-left:8px;font-size:14px;color:#e8dccd}
+.cue{position:absolute;right:max(5vw,16px);bottom:clamp(28px,5vw,56px);z-index:1;width:44px;height:64px;border:1px solid rgba(255,255,255,.5);border-radius:22px;display:grid;justify-items:center;padding-top:12px}
+.cue::before{content:"";width:3px;height:10px;border-radius:2px;background:#fff;animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}80%{transform:translateY(22px);opacity:0}100%{opacity:0}}
+@media(max-width:600px){.cue{display:none}}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(20,14,9,.72) 100%)}
+.hero .t{position:relative;z-index:1;padding:0 max(5vw,16px) clamp(28px,5vw,56px);max-width:1240px;width:100%;margin:0 auto}
+.hero h1{font-size:clamp(42px,7vw,88px)}
+.hero p{font-size:clamp(16px,1.6vw,19px);margin:14px 0 0;max-width:46ch;color:#efe6da}
+.hero .cred{font-size:14px;color:#e8dccd;margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.hero .cred img{height:40px;width:auto;flex:none;max-width:none}
+.hero .cred .pr{display:inline-flex;align-items:center;gap:10px;flex:none}
+@media(max-width:480px){.hero .cred .sep{display:none}}
+.hero .cred .sep{width:1px;height:22px;background:rgba(255,255,255,.4)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tags span{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+</style>
+<header class="hero" id="topo">
+  <div class="sl" id="sl">
+    <img class="on" src="img/fachada.jpg" alt="Fachada da casa com volumes horizontais, brises de madeira e painel em pedra clara" data-c="Fachada">
+    <img src="img/fachada-posterior.jpg" alt="Fachada posterior com jardim e piscina" data-c="Fachada posterior" loading="lazy">
+    <img src="img/area-gourmet.jpg" alt="Área gourmet aberta para a piscina" data-c="Área gourmet e piscina" loading="lazy">
+    <img src="img/escada-estar.jpg" alt="Escada helicoidal em madeira" data-c="Escada escultórica" loading="lazy">
+  </div>
+  <div class="t">
+    <h1><span style="--d:.2s">Casa QI 11,</span><br><span style="--d:.45s">Lago Sul</span></h1>
+    <p class="fa" style="--d:.9s">Residência contemporânea à venda no SHIS QI 11, Brasília. Madeira, pedra e jardim tropical em 1.069 m² construídos.</p>
+    <div class="tags fa" style="--d:1.15s"><span>Pé-direito duplo</span><span>Escada escultórica</span><span>Piscina com spa</span><span>Área gourmet</span><span>Adega</span><span>Elevador</span></div>
+    <div class="fa cred" style="--d:1.3s"><span class="pr"><span>Construção</span><img src="img/logo/solider-branca.png" alt="Solider Construtora"></span><span class="sep"></span><span class="pr"><span>Projeto</span><img src="img/logo/ruanbraga-branca.png" alt="Ruan Braga Arquitetura"></span></div>
+    <div class="dots fa" style="--d:1.4s" id="dots" role="group" aria-label="Imagens de destaque"></div>
+  </div>
+  <a class="cue" href="#numeros" aria-label="Rolar para baixo"></a>
+</header>
+
+<style>
+.num{background:var(--wood);color:#f4ece2}
+:root[data-theme=dark] .num{background:#2a1d14}
+.num .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.num .wrap>div>div{border-left:1px solid rgba(255,255,255,.22);padding-left:18px}
+.num b{display:block;font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(38px,4.6vw,60px);line-height:1;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.num b small{font-size:.42em;margin-left:4px;font-family:"Hanken Grotesk",sans-serif}
+.num span{display:block;margin-top:10px;color:#dcc9b3;font-size:15px}
+@media(max-width:860px){.num .wrap{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:32px}}
+@media(max-width:480px){.num .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band num" id="numeros" style="padding-block:clamp(36px,5vw,64px)"><div class="wrap" id="nums"></div></section>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.intro .body p:first-child{font-size:19px}
+.hl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+.hl li{padding:18px 16px 18px 0;border-bottom:1px solid var(--line)}
+.hl b{display:block;font-weight:500}
+.hl small{color:var(--mute);font-size:14.5px}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.hl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="casa"><div class="wrap intro">
+  <div class="rv">
+    <h2>Uma casa pensada a partir da luz e da madeira</h2>
+    <div class="body" style="margin-top:22px">
+      <p>Volumes horizontais de linhas limpas se abrem para um jardim tropical que envolve toda a casa. Na fachada, brises verticais em madeira filtram o sol e um painel de pedra clara marca a entrada.</p>
+      <p>No interior, o living em pé-direito duplo é o centro da casa. Revestido em painéis de madeira, ele reúne estar, jantar e adega em um único espaço contínuo, aberto para o jardim por grandes panos de vidro. Uma escada helicoidal em madeira, tratada como escultura, liga os dois pavimentos.</p>
+      <p>A área gourmet, com bancada em madeira e ilha central, se abre diretamente para a piscina e para o paisagismo, integrando a vida social da casa ao exterior.</p>
+    </div>
+  </div>
+  <ul class="hl rv" id="destaques" style="--d:.2s"></ul>
+</div></section>
+
+<style>
+.tour{background:#14100c;color:#f1e9de;padding-inline:0}
+.tour .hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;padding:0 max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto 28px}
+.tour .hd p{color:#bfae9b;margin:10px 0 0;max-width:52ch}
+.tour .ctl{display:flex;gap:10px}
+.tour .ctl button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:none;color:#fff;font-size:20px}
+.tour .ctl button:hover{background:#fff;color:#14100c}
+.trk{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px) 8px;scrollbar-width:none;scroll-padding-inline:max(5vw,16px)}
+.trk::-webkit-scrollbar{display:none}
+.st{flex:0 0 min(78vw,980px);scroll-snap-align:start;position:relative;margin:0}
+.st .fr{overflow:hidden;aspect-ratio:16/9;background:#2a2019}
+.st img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.4s cubic-bezier(.2,.7,.2,1),filter 1s;filter:brightness(.6)}
+.st.cur img{transform:scale(1);filter:none}
+.st figcaption{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;padding-top:16px;opacity:.45;transition:opacity .6s}
+.st.cur figcaption{opacity:1}
+.st figcaption em{font-style:normal;font-family:Fraunces,serif;font-size:15px;color:#c9a27c;grid-row:span 2;padding-top:4px;white-space:nowrap}
+.st figcaption b{font-family:Fraunces,serif;font-weight:300;font-size:26px}
+.st figcaption span{color:#bfae9b;font-size:15.5px}
+.prog{height:2px;background:rgba(255,255,255,.15);margin:26px max(5vw,16px) 0;max-width:1240px}
+.prog i{display:block;height:100%;width:0;background:#c9a27c;transition:width .4s}
+@media(max-width:600px){.st{flex-basis:86vw}.st figcaption b{font-size:22px}}
+</style>
+<section class="band tour" id="percurso">
+  <div class="hd rv"><div><h2>Percorra a casa</h2><p>Da rua ao jardim, na ordem em que a visita acontece.</p></div><div class="ctl"><button id="tp" aria-label="Anterior">‹</button><button id="tn" aria-label="Próximo">›</button></div></div>
+  <div class="trk" id="trk" tabindex="0" aria-label="Percurso pela casa"></div>
+  <div class="prog"><i id="prog"></i></div>
+</section>
+
+<style>
+.v360{background:var(--bg)}
+.v360 .hd{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:24px}
+.v360 .hd p{color:var(--mute);margin:10px 0 0;max-width:56ch}
+.pv{position:relative;height:clamp(380px,72vh,760px);background:#2a2019 center/cover no-repeat;overflow:hidden}
+.pv .go{position:absolute;inset:0;display:grid;place-items:center;border:0;background:rgba(18,12,8,.35);color:#fff;transition:background .3s}
+.pv .go:hover{background:rgba(18,12,8,.2)}
+.pv .go span{display:inline-flex;align-items:center;gap:12px;padding:16px 26px;border-radius:999px;background:rgba(255,255,255,.95);color:#241c16;font-size:16px;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.pv .go svg{width:26px;height:26px}
+.pv .go i{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-style:normal;font-size:14px;color:#efe6da}
+#pano{position:absolute;inset:0}
+.pnlm-tooltip span{font-family:"Hanken Grotesk",sans-serif!important}
+@keyframes pan{from{background-position:30% 50%}to{background-position:70% 50%}}
+.pv.idle{animation:pan 18s ease-in-out infinite alternate}
+</style>
+<section class="band v360" id="tour-360"><div class="wrap">
+  <div class="hd rv"><div><h2>Estar em 360°</h2><p>Entre no living e olhe em volta: estar, home theater, jantar, adega e a escada, com o jardim e a piscina ao fundo.</p></div></div>
+  <div class="pv idle rv" id="pv" style="background-image:url(img/t/estar-360.jpg)">
+    <div id="pano"></div>
+    <button class="go" id="go" aria-label="Iniciar visita em 360 graus"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="12" rx="10" ry="4.2"/><path d="M12 2.5c2.6 2.4 2.6 16.6 0 19M12 2.5c-2.6 2.4-2.6 16.6 0 19"/></svg>Iniciar visita 360°</span><i>Arraste para olhar em volta · use o zoom ou a tela cheia</i></button>
+  </div>
+</div></section>
+
+<style>
+.amb{display:grid;gap:clamp(48px,7vw,96px)}
+.row{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.row.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
+.row.rev .ph{order:2}
+.ph{display:grid;gap:10px}
+.ph img{width:100%;aspect-ratio:3/2;object-fit:cover;cursor:zoom-in}
+.js .row .ph img{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.6,.05,.2,1),transform 1.6s ease;transform:scale(1.06)}
+.js .row.in .ph img{clip-path:inset(0);transform:none}
+.js .row.in .ph .two img:first-child{transition-delay:.25s}.js .row.in .ph .two img:last-child{transition-delay:.45s}
+@media (prefers-reduced-motion:reduce){.js .row .ph img{clip-path:none;transform:none}}
+.ph .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.ph .two img{aspect-ratio:4/3}
+.row h3{margin-bottom:14px}
+.row p{color:var(--mute)}
+@media(max-width:800px){.row,.row.rev{grid-template-columns:minmax(0,1fr)}.row.rev .ph{order:0}}
+</style>
+<section class="band" id="ambientes" style="padding-top:0"><div class="wrap">
+  <h2 class="rv" style="margin-bottom:clamp(28px,4vw,48px)">Ambientes</h2>
+  <div class="amb" id="amb"></div>
+</div></section>
+
+<style>
+.pano{background:var(--wood);color:#f3ebe1;padding-block:clamp(28px,4vw,56px)}
+.pano .pw{overflow:hidden;aspect-ratio:3.4/1;cursor:zoom-in}
+.pano img{width:100%;height:120%;object-fit:cover;will-change:transform}
+@media(max-width:600px){.pano .pw{aspect-ratio:2.2/1}}
+.pano p{padding:18px max(5vw,16px) 0;margin:0 auto;max-width:1240px;color:#e3d5c4;font-size:15px}
+</style>
+<section class="pano">
+  <div class="pw" id="pw"><img src="img/panoramica-social.jpg" data-i="panoramica-social" alt="Vista panorâmica de toda a área social integrada"></div>
+  <p>Vista panorâmica da área social: escada, estar, home theater e jantar em um só volume de pé-direito duplo.</p>
+</section>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.chips button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:10px 18px;min-height:44px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.grid button{border:0;padding:0;background:var(--sand);display:block;position:relative;overflow:hidden}
+.grid img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .5s ease}
+.grid button:hover img{transform:scale(1.03)}
+.grid span{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-size:14px;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+</style>
+<section class="band" id="galeria"><div class="wrap">
+  <h2 class="rv">Galeria</h2>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar imagens"></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.plans{display:grid;gap:clamp(28px,4vw,48px);margin-top:28px}
+.plan{display:grid;gap:18px}
+.plan .hd{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px}
+.plan .hd a{font-size:15px;color:var(--leaf);white-space:nowrap}
+.plan .im{background:#fff;padding:clamp(6px,1.5vw,18px);border:1px solid var(--line);cursor:zoom-in;display:block;width:100%}
+.plan .im img{width:100%;height:auto}
+.rooms{list-style:none;margin:0;padding:0;columns:4 180px;column-gap:24px}
+.rooms li{break-inside:avoid;padding:7px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.rooms li b{font-weight:500}
+.rooms li small{color:var(--mute)}
+</style>
+<section class="band" id="plantas" style="background:var(--sand)"><div class="wrap">
+  <h2 class="rv">Plantas baixas</h2>
+  <p class="lede" style="margin-top:14px">Plantas humanizadas do pavimento térreo e do pavimento superior. Toque na planta para ampliar.</p>
+  <div class="plans" id="plans"></div>
+</div></section>
+
+<style>
+.ft{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+table{width:100%;border-collapse:collapse}
+td{padding:14px 0;font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--mute);width:48%}
+td.pend{color:var(--mute);font-style:italic}
+.loc{background:var(--sand);padding:clamp(20px,3vw,32px)}
+.loc p{margin:0 0 8px}
+@media(max-width:760px){.ft{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="ficha"><div class="wrap ft">
+  <div class="rv">
+    <h2>Ficha técnica</h2>
+    <table style="margin-top:22px"><tbody id="tab"></tbody></table>
+    <p style="color:var(--mute);font-size:14px;margin-top:12px">Itens em itálico ainda serão informados pelo escritório.</p>
+  </div>
+  <div class="rv" style="--d:.15s">
+    <h2>Localização</h2>
+    <div class="loc" style="margin-top:22px">
+      <p style="font-size:19px">SHIS QI 11, Conjunto 03, Lote 17</p>
+      <p>Lago Sul, Brasília, DF</p>
+      <p style="color:var(--mute);margin-top:14px">Área residencial consolidada do Lago Sul, em Brasília.</p>
+      <p style="margin-top:18px"><a href="https://www.google.com/maps/search/SHIS+QI+11+Conjunto+3+Lago+Sul+Bras%C3%ADlia">Abrir no Google Maps</a></p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.pe{background:var(--sand)}
+.pe .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+.pe .top p{color:var(--mute);margin:0;max-width:54ch}
+.pe .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px)}
+.pe .co{background:var(--bg);padding:clamp(24px,3.4vw,44px);display:grid;gap:18px;align-content:start}
+.pe .co small{color:var(--mute);font-size:14px}
+.pe .lgi{height:clamp(58px,6vw,78px);width:auto;max-width:100%;justify-self:start}
+.pe .co p{margin:0;font-size:17px}
+.pe .qt{margin:4px 0 0;padding-left:18px;border-left:2px solid var(--wood)}
+.pe .qt b{display:block;font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(28px,3vw,38px);line-height:1.1;letter-spacing:-.02em}
+.pe .qt span{display:block;margin-top:6px;color:var(--mute);font-size:16.5px}
+.pe .arq{font-size:16px!important}
+.pe .st3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:6px}
+.pe .st3 div{padding:18px 12px 0 0}
+.pe .st3 b{display:block;font-family:Fraunces,Georgia,serif;font-weight:300;font-size:clamp(32px,3.6vw,46px);line-height:1;letter-spacing:-.02em;color:var(--wood);white-space:nowrap}
+:root[data-theme=dark] .pe .st3 b{color:#d8b48e}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .pe .st3 b{color:#d8b48e}}
+.pe .st3 b small{font-size:.55em;margin-left:2px}
+.pe .st3 span{display:block;margin-top:8px;color:var(--mute);font-size:14.5px}
+.pe ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.pe li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.pe .lks{display:flex;flex-wrap:wrap;gap:0 22px}
+.pe .lks a{color:var(--leaf);font-size:15.5px;padding:6px 0}
+.lgd{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lgl{display:none}:root:not([data-theme=light]) .lgd{display:block}}
+:root[data-theme=dark] .lgl{display:none}:root[data-theme=dark] .lgd{display:block}
+@media(max-width:820px){.pe .top,.pe .cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.pe .st3 b{font-size:30px}}
+</style>
+<section class="band pe" id="projeto-execucao"><div class="wrap">
+  <div class="top">
+    <h2 class="rv">Projeto e execução</h2>
+    <p class="rv" style="--d:.1s">Uma casa assinada por quem projeta e executada por quem constrói alto padrão em Brasília há mais de três décadas.</p>
+  </div>
+  <div class="cols">
+    <article class="co rv">
+      <small>Execução · obra e incorporação</small>
+      <img class="lgi lgl" src="img/logo/solider-preta.png" alt="Solider Construtora"><img class="lgi lgd" src="img/logo/solider-branca.png" alt="Solider Construtora">
+      <blockquote class="qt"><b>Desde 1991 em Brasília.</b><span>Obra e incorporação de residências de alto padrão.</span></blockquote>
+      <p>Ao longo de mais de três décadas, a Solider Construtora entregou mais de 70 obras de alto padrão, com rigor técnico na execução e atenção aos acabamentos que definem uma residência como esta.</p>
+      <p>Na Casa QI 11, a Solider responde pela construção e pela incorporação, com previsão de conclusão em 2027.</p>
+      <div class="st3">
+        <div><b>1991</b><span>início das atividades</span></div>
+        <div><b data-n="35">0</b><span>anos de atuação</span></div>
+        <div><b data-n="70">0<small>+</small></b><span>obras de alto padrão entregues</span></div>
+      </div>
+      <div class="lks"><a href="https://www.instagram.com/solider_incorporadora/" target="_blank" rel="noopener">Instagram @solider_incorporadora</a></div>
+    </article>
+    <article class="co rv" style="--d:.15s">
+      <small>Projeto · arquitetura e interiores</small>
+      <img class="lgi lgl" src="img/logo/ruanbraga-preta.png" alt="Ruan Braga Arquitetura"><img class="lgi lgd" src="img/logo/ruanbraga-branca.png" alt="Ruan Braga Arquitetura">
+      <blockquote class="qt"><b>Essência e matéria.</b><span>Linha, luz e matéria em equilíbrio, do primeiro traço à última peça.</span></blockquote>
+      <p>O escritório Ruan Braga Arquitetura, em Brasília, cria casas e interiores de alto padrão que traduzem a essência de quem vai morar neles. Cada projeto é único e personalizado: para o escritório, arquitetura vai além de construir. É criar ambientes que expressam sentimentos e valores, com bem-estar, conforto, materiais de alta qualidade e atenção a cada cliente.</p>
+      <p>Na Casa QI 11, essa visão aparece na madeira que envolve o living, na luz filtrada pelos brises e na escada que se torna escultura. A casa foi desenvolvida por inteiro, da volumetria e da implantação no lote à definição de materiais e interiores.</p>
+      <p class="arq"><small>Arquitetos responsáveis</small><br>Ruan Braga, Willker Alcântara e Matheus Braga</p>
+            <div class="lks"><a href="https://www.instagram.com/ruanbraga.arq/" target="_blank" rel="noopener">Instagram @ruanbraga.arq</a><a href="https://ruanbraga.com" target="_blank" rel="noopener">ruanbraga.com</a></div>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.brok{background:#1f2b22;color:#eef1ea}
+:root[data-theme=dark] .brok{background:#121a14}
+.brok .lede{color:#b9c6b8}
+.bg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+.card{border:1px solid #3c4b3f;padding:22px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-size:21px}
+.card p{color:#b9c6b8;margin:0;font-size:15.5px}
+.card ul{margin:0;padding-left:18px;color:#d7dfd4;font-size:15.5px}
+.btn{align-self:flex-start;margin-top:auto;border:1px solid #9fc5a8;background:transparent;color:#eef1ea;border-radius:999px;padding:10px 18px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.btn:hover{background:#9fc5a8;color:#1f2b22}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:16px}
+.dl a{font-size:14px;color:#d7dfd4;padding:8px 10px;border:1px solid #3c4b3f;text-decoration:none;overflow-wrap:anywhere}
+.dl a:hover{border-color:#9fc5a8}
+@media(max-width:900px){.bg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band brok" id="corretores"><div class="wrap">
+  <h2>Área do corretor</h2>
+  <p class="lede" style="margin-top:14px">Material de apoio para apresentação do imóvel: textos prontos, roteiro de visita e imagens em alta resolução.</p>
+  <div class="bg">
+    <div class="card rv">
+      <h3>Texto para anúncio</h3>
+      <p id="adtxt">Casa contemporânea à venda no Lago Sul, SHIS QI 11, com 1.069 m² construídos em três níveis e 5 suítes. Living em pé-direito duplo revestido em madeira, escada helicoidal escultórica, estar e jantar integrados com adega climatizada, área gourmet aberta para a piscina e jardim tropical em todo o entorno. Arquitetura de linhas horizontais com brises de madeira e pedra natural. Construção Solider Construtora, projeto de arquitetura e interiores Ruan Braga Arquitetura.</p>
+      <button class="btn" data-copy="adtxt">Copiar texto</button>
+    </div>
+    <div class="card rv" style="--d:.15s">
+      <h3>Roteiro de visita</h3>
+      <ul>
+        <li>Chegada pela fachada: brises e painel de pedra</li>
+        <li>Entrada pelo jardim lateral</li>
+        <li>Living em pé-direito duplo e escada</li>
+        <li>Estar, home theater, jantar e adega</li>
+        <li>Área gourmet e piscina</li>
+        <li>Pavimento superior pela escada helicoidal</li>
+      </ul>
+    </div>
+    <div class="card rv" style="--d:.3s">
+      <h3>Pontos de destaque</h3>
+      <ul>
+        <li>Construção Solider: desde 1991, mais de 70 obras de alto padrão</li>
+        <li>Projeto autoral de arquitetura e interiores Ruan Braga</li>
+        <li>Integração total entre social e jardim</li>
+        <li>Materiais nobres: madeira e pedra natural</li>
+        <li>Grandes vãos envidraçados</li>
+      </ul>
+      <button class="btn" data-copy="pts">Copiar lista</button>
+    </div>
+  </div>
+  <h3 style="margin-top:44px">Imagens em alta resolução</h3>
+  <p style="color:#b9c6b8;font-size:15px;margin:6px 0 0">Clique para abrir cada imagem em tamanho cheio e salvar.</p>
+  <div class="dl" id="dl"></div>
+</div></section>
+
+<style>
+.foot{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<footer class="foot"><div class="wrap">
+  <span>Casa QI 11 · Lago Sul, Brasília</span>
+  <span>Construção: Solider Construtora · Arquitetura e interiores: Ruan Braga Arquitetura</span>
+  <span>Imagens ilustrativas. Mobiliário e decoração não incluídos, salvo indicação.</span>
+</div></footer>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(12,9,7,.94);display:none;grid-template-rows:1fr auto;color:#eee}
+.lb.on{display:grid}
+.lb figure{margin:0;display:grid;place-items:center;padding:56px 64px 8px;min-height:0}
+.lb img{max-height:100%;max-width:100%;object-fit:contain}
+.lb .cap{padding:10px 16px 18px;text-align:center;font-size:15px}
+.lb button{position:absolute;background:rgba(255,255,255,.1);border:0;color:#fff;width:48px;height:48px;border-radius:50%;font-size:22px}
+.lb button:hover{background:rgba(255,255,255,.22)}
+.lb .cap a{color:#d9c7ae}
+.lb.zoom figure{overflow:auto;place-items:start;padding:56px 8px 8px}
+.lb.zoom img{max-width:none;max-height:none;width:2400px}
+.lb .x{top:12px;right:12px;z-index:2}.lb .p{left:10px;top:50%}.lb .n{right:10px;top:50%}
+@media(max-width:600px){.lb figure{padding:56px 8px 8px}.lb .p,.lb .n{top:auto;bottom:10px}}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+  <figure><img id="lbi" alt=""></figure>
+  <div class="cap" id="lbc"></div>
+  <button class="x" id="lbx" aria-label="Fechar">✕</button>
+  <button class="p" id="lbp" aria-label="Anterior">‹</button>
+  <button class="n" id="lbn" aria-label="Próxima">›</button>
+</div>
+
+<script>
+{
+const IM=[
+ {f:'fachada',c:'Fachadas',t:'Fachada principal com brises de madeira'},
+ {f:'fachada-posterior',c:'Fachadas',t:'Fachada posterior com jardim e piscina'},
+ {f:'portao-garagem',c:'Fachadas',t:'Portão de acesso à garagem'},
+ {f:'entrada-jardim',c:'Área externa',t:'Acesso lateral pelo jardim tropical'},
+ {f:'area-gourmet',c:'Área externa',t:'Área gourmet integrada à piscina'},
+ {f:'piscina-gourmet',c:'Área externa',t:'Piscina, deck e área gourmet'},
+ {f:'gourmet-piscina',c:'Área externa',t:'Bancada gourmet com vista para a piscina'},
+ {f:'escada-estar',c:'Escada',t:'Escada helicoidal em madeira'},
+ {f:'escada-adega',c:'Escada',t:'Escada e adega no living'},
+ {f:'escada-vista-superior',c:'Escada',t:'Escada vista do pavimento superior'},
+ {f:'escada-pe-direito',c:'Escada',t:'Living em pé-direito duplo'},
+ {f:'estar-jantar',c:'Living',t:'Estar e jantar integrados ao jardim'},
+ {f:'estar-jardim',c:'Living',t:'Estar com vista para o jardim'},
+ {f:'estar-vista-superior',c:'Living',t:'Estar e home theater vistos de cima'},
+ {f:'circulacao',c:'Living',t:'Circulação de acesso à área social'},
+ {f:'galeria-estar',c:'Living',t:'Parede galeria com vista para o jardim'},
+ {f:'panoramica-estar-jantar',c:'Living',t:'Panorâmica do estar e jantar'},
+ {f:'jantar-adega',c:'Living',t:'Mesa de jantar e adega climatizada'},
+ {f:'panoramica-social',c:'Living',t:'Panorâmica da área social'},
+ {f:'planta-terreo',c:'Plantas',t:'Planta baixa, pavimento térreo'},
+ {f:'planta-superior',c:'Plantas',t:'Planta baixa, pavimento superior'}
+];
+const isPl=i=>IM[i].c==='Plantas';
+const by=Object.fromEntries(IM.map((x,i)=>[x.f,i]));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const HL=[['Pé-direito duplo','Living com grande altura e painéis de madeira'],['Escada helicoidal','Peça escultórica em madeira entre os pavimentos'],['Social integrado','Estar, home theater, jantar e adega'],['Área gourmet','Ilha em madeira voltada para a piscina'],['Piscina','Junto à área gourmet e ao jardim'],['Paisagismo','Jardim tropical envolvendo a casa']];
+document.getElementById('destaques').innerHTML=HL.map(h=>`<li><b>${h[0]}</b><small>${h[1]}</small></li>`).join('');
+
+const AMB=[
+ {h:'Escada escultórica',p:'Uma escada helicoidal revestida em madeira sobe pelo living em pé-direito duplo. Seu guarda-corpo contínuo forma uma fita que se desenrola no espaço e se torna a principal peça da casa.',a:'escada-estar',b:['escada-vista-superior','escada-pe-direito']},
+ {h:'Living, jantar e adega',p:'Estar, home theater e jantar compartilham um único volume aberto para o jardim. A adega climatizada, embutida no painel de madeira, completa o espaço social. Grandes panos de vidro trazem o verde para dentro.',a:'estar-jantar',b:['jantar-adega','estar-vista-superior']},
+ {h:'Área gourmet e piscina',p:'Sob o grande beiral do pavimento superior, a área gourmet se abre por completo para a piscina. Ilha com banquetas, mesa de jantar e estar formam um só espaço entre a casa e o jardim, pensado para receber.',a:'area-gourmet',b:['piscina-gourmet','gourmet-piscina']},
+ {h:'Chegada e jardim',p:'Da rua, a casa se apresenta em volumes horizontais, painel de pedra e portão em ripado de madeira. O acesso segue por um percurso entre vegetação densa, e o jardim faz a transição até os interiores.',a:'entrada-jardim',b:['portao-garagem','fachada']}
+];
+const im=(f,cls)=>`<img src="img/t/${f}.jpg" data-i="${f}" loading="lazy" alt="${esc(IM[by[f]].t)}"${cls||''}>`;
+document.getElementById('amb').innerHTML=AMB.map((a,i)=>`<article class="row rv${i%2?' rev':''}"><div class="ph"><img src="img/${a.a}.jpg" data-i="${a.a}" loading="lazy" alt="${esc(IM[by[a.a]].t)}"><div class="two">${a.b.map(f=>im(f)).join('')}</div></div><div><h3>${a.h}</h3><p>${a.p}</p></div></article>`).join('');
+
+const CATS=['Todas',...new Set(IM.filter(x=>x.c!=='Plantas').map(x=>x.c))];
+let cat='Todas',list=IM.map((_,i)=>i),cur=0;
+const chips=document.getElementById('chips'),grid=document.getElementById('grid');
+const renderGrid=()=>{
+  list=IM.map((_,i)=>i).filter(i=>!isPl(i)&&(cat==='Todas'||IM[i].c===cat));
+  chips.innerHTML=CATS.map(c=>`<button aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join('');
+  grid.innerHTML=list.map((i,n)=>`<button class="rv" style="--d:${(n%3)*.08}s" data-i="${IM[i].f}" aria-label="Ampliar: ${esc(IM[i].t)}"><img src="img/t/${IM[i].f}.jpg" loading="lazy" alt=""><span>${esc(IM[i].t)}</span></button>`).join('');
+};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;renderGrid()});
+renderGrid();
+
+// hero slideshow
+const sl=[...document.querySelectorAll('#sl img')],dots=document.getElementById('dots');
+let hs=0,ht;
+dots.innerHTML=sl.map((im,i)=>`<button aria-label="${esc(im.dataset.c)}"${i?'':' class="on"'}><i></i></button>`).join('')+`<small id="hcap">${esc(sl[0].dataset.c)}</small>`;
+const hgo=n=>{sl[hs].classList.remove('on');dots.children[hs].classList.remove('on');hs=(n+sl.length)%sl.length;const im=sl[hs];im.loading='eager';im.classList.remove('on');void im.offsetWidth;im.classList.add('on');const d=dots.children[hs];d.classList.remove('on');void d.offsetWidth;d.classList.add('on');document.getElementById('hcap').textContent=im.dataset.c;clearTimeout(ht);ht=setTimeout(()=>hgo(hs+1),6500)};
+[...dots.querySelectorAll('button')].forEach((b,i)=>b.addEventListener('click',()=>hgo(i)));
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!rm)ht=setTimeout(()=>hgo(1),6500);
+
+// numbers
+const NUM=[[1069,'m²','construídos'],[1200,'m²','de terreno'],[5,'','suítes, 1 master'],[4,'','vagas cobertas'],[3,'','níveis com elevador']];
+const fmt=n=>Math.round(n).toLocaleString('pt-BR');
+document.getElementById('nums').innerHTML=NUM.map((n,i)=>`<div class="rv" style="--d:${i*.1}s"><div><b data-n="${n[0]}">${rm?fmt(n[0]):0}${n[1]?`<small>${n[1]}</small>`:''}</b><span>${n[2]}</span></div></div>`).join('');
+const countUp=el=>{const t=+el.dataset.n,u=el.querySelector('small');const u0=u?u.outerHTML:'';const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/1800),e=1-Math.pow(1-k,3);el.innerHTML=fmt(t*e)+u0;if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+
+// tour
+const TOUR=[['fachada','A chegada','Volumes horizontais, brises de madeira e o painel de pedra que marca o acesso.'],['portao-garagem','Portão e garagem','Portão em ripado de madeira e acesso coberto para quatro carros.'],['entrada-jardim','O jardim de entrada','Um percurso entre folhagens tropicais conduz até a porta.'],['circulacao','O hall','Do hall principal, a casa se abre em perspectiva até o jardim dos fundos.'],['escada-pe-direito','O living','Pé-direito duplo revestido em madeira, com a escada helicoidal ao centro.'],['estar-vista-superior','Estar e home theater','Sofás generosos voltados para o jardim e para o home theater.'],['jantar-adega','Jantar e adega','Mesa para doze lugares ao lado da adega climatizada.'],['area-gourmet','Gourmet e piscina','Ilha, mesa e estar abertos para o deck e a piscina.'],['fachada-posterior','O jardim','A fachada posterior vista do gramado, com a piscina e os brises do pavimento superior.']];
+const trk=document.getElementById('trk');
+trk.innerHTML=TOUR.map((t,i)=>`<figure class="st${i?'':' cur'}" data-k="${i}"><div class="fr"><img src="img/${t[0]}.jpg" data-i="${t[0]}" loading="lazy" alt="${esc(t[1])}"></div><figcaption><em>${i+1} de ${TOUR.length}</em><b>${t[1]}</b><span>${t[2]}</span></figcaption></figure>`).join('');
+const sts=[...trk.children];let tc=0;
+const tupd=()=>{const x=trk.scrollLeft,w=trk.scrollWidth-trk.clientWidth;let best=0,bd=1e9;const L=trk.getBoundingClientRect().left+parseFloat(getComputedStyle(trk).paddingLeft);sts.forEach((s,i)=>{const d=Math.abs(s.getBoundingClientRect().left-L);if(d<bd){bd=d;best=i}});if(x>=w-4)best=sts.length-1;tc=best;sts.forEach((s,i)=>s.classList.toggle('cur',i===best));document.getElementById('prog').style.width=((best+1)/sts.length*100)+'%'};
+const tgo=i=>{tc=Math.max(0,Math.min(sts.length-1,i));sts[tc].scrollIntoView({behavior:rm?'auto':'smooth',block:'nearest',inline:'start'})};
+trk.addEventListener('scroll',()=>requestAnimationFrame(tupd),{passive:true});
+document.getElementById('tp').onclick=()=>tgo(tc-1);document.getElementById('tn').onclick=()=>tgo(tc+1);
+trk.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();tgo(tc+1)}if(e.key==='ArrowLeft'){e.preventDefault();tgo(tc-1)}});
+tupd();
+
+// 360 viewer
+const pv=document.getElementById('pv'),go=document.getElementById('go');
+const loadCss=h=>new Promise(r=>{const l=document.createElement('link');l.rel='stylesheet';l.href=h;l.onload=r;l.onerror=r;document.head.appendChild(l)});
+const loadJs=h=>new Promise((r,j)=>{const t=document.createElement('script');t.src=h;t.onload=r;t.onerror=j;document.body.appendChild(t)});
+go.addEventListener('click',async()=>{
+  go.querySelector('span').lastChild.textContent='Carregando…';
+  try{
+    await loadCss('https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.css');
+    await loadJs('https://cdnjs.cloudflare.com/ajax/libs/pannellum/2.5.6/pannellum.js');
+    pv.classList.remove('idle');
+    window.pannellum.viewer('pano',{type:'equirectangular',panorama:'img/estar-360.jpg',autoLoad:true,showControls:true,hfov:105,minHfov:50,maxHfov:120,pitch:-4,yaw:0,autoRotate:rm?0:-2,autoRotateInactivityDelay:6000,compass:false,
+      hotSpots:[{pitch:3,yaw:-12,type:'info',text:'Jardim e piscina'},{pitch:2,yaw:-50,type:'info',text:'Home theater'},{pitch:-6,yaw:28,type:'info',text:'Jantar para 12 lugares'},{pitch:6,yaw:80,type:'info',text:'Adega climatizada'},{pitch:8,yaw:152,type:'info',text:'Escada helicoidal'},{pitch:28,yaw:-5,type:'info',text:'Pé-direito duplo'}]});
+    go.remove();
+  }catch(e){go.querySelector('span').lastChild.textContent='Não foi possível carregar. Tente novamente.'}
+});
+
+const PL=[
+ {f:'planta-terreo',h:'Pavimento térreo',r:[['Hall externo e hall principal','acesso com painel em madeira'],['Escritório',''],['Lavabo social',''],['Estar / living','pé-direito duplo e escada helicoidal'],['Sala de jantar',''],['Adega','embutida no painel'],['Varanda','estar e jantar externos'],['Cozinha','ilha central'],['Espaço gourmet','aberto para a piscina'],['Louceiro e despensas',''],['Depósito',''],['Elevador',''],['Garagem','4 vagas cobertas'],['Área de serviço',''],['Quarto e banho de serviço',''],['Lavabo e WC de apoio à piscina',''],['Piscina com prainha e spa',''],['Sauna e duchas',''],['Deck com pergolado','']]},
+ {f:'planta-superior',h:'Pavimento superior',r:[['Suíte master','closet e banho com banheira'],['Suíte 01',''],['Suíte 02',''],['Suíte 03',''],['Suíte 04',''],['Sala íntima',''],['Varanda','voltada para a piscina'],['Terraço descoberto',''],['Circulação com vista para o living',''],['Elevador',''],['Escada de acesso à cobertura','']]}
+];
+document.getElementById('plans').innerHTML=PL.map(p=>`<article class="plan rv"><div class="hd"><h3>${p.h}</h3><a href="img/${p.f}.jpg" target="_blank" rel="noopener">Abrir em tamanho real</a></div><button class="im" data-i="${p.f}" aria-label="Ampliar ${esc(p.h)}"><img src="img/t/${p.f}.jpg" loading="lazy" alt="Planta baixa humanizada, ${esc(p.h.toLowerCase())}"></button><ul class="rooms">${p.r.map(r=>`<li><b>${r[0]}</b>${r[1]?`<br><small>${r[1]}</small>`:''}</li>`).join('')}</ul></article>`).join('');
+
+const FT=[['Endereço','SHIS QI 11, Conjunto 03, Lote 17'],['Bairro','Lago Sul, Brasília, DF'],['Pavimentos','Térreo, superior e cobertura, com elevador'],['Área do térreo','487,14 m²'],['Área do pavimento superior','429,52 m²'],['Área da cobertura','152,66 m²'],['Área construída total','1.069,32 m²'],['Suítes','5, sendo 1 master'],['Vagas de garagem','4 cobertas'],['Lazer','Piscina, prainha, spa, sauna, espaço gourmet'],['Área do terreno','1.200 m²'],['Previsão de conclusão','2027'],['Valor','']];
+document.getElementById('tab').innerHTML=FT.map(r=>`<tr><td>${r[0]}</td><td${r[1]?'':' class="pend"'}>${r[1]||'A informar'}</td></tr>`).join('');
+
+document.getElementById('dl').innerHTML=IM.map(x=>`<a href="img/${x.f}.jpg" target="_blank" rel="noopener">${esc(x.t)}</a>`).join('');
+
+const PTS='Construção Solider, desde 1991, com mais de 70 obras de alto padrão\nProjeto autoral de arquitetura e interiores Ruan Braga\nIntegração total entre área social e jardim\nMateriais nobres: madeira e pedra natural\nGrandes vãos envidraçados';
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.dataset.copy==='pts'?PTS:document.getElementById(b.dataset.copy).textContent;
+  const o=b.textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){b.textContent='Selecione e copie manualmente'}
+  setTimeout(()=>b.textContent=o,1800);
+}));
+
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+let seq=[];
+const show=()=>{const x=IM[seq[cur]];lbi.src=`img/${x.f}.jpg`;lbi.alt=x.t;lbc.innerHTML=`${esc(x.t)}  ·  ${cur+1} de ${seq.length}  ·  <a href="img/${x.f}.jpg" target="_blank" rel="noopener">abrir original</a>`};
+const open=(f,fromGrid)=>{const k=by[f];seq=fromGrid?list:IM.map((_,i)=>i).filter(i=>isPl(i)===isPl(k));cur=Math.max(0,seq.indexOf(by[f]));show();lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbx').focus()};
+const close=()=>{lb.classList.remove('on','zoom');document.body.style.overflow=''};
+const step=d=>{lb.classList.remove('zoom');cur=(cur+d+seq.length)%seq.length;show()};
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-i]');
+  if(t&&!lb.contains(t)&&by[t.dataset.i]!==undefined){open(t.dataset.i,!!grid.contains(t))}
+});
+document.getElementById('lbx').onclick=close;
+document.getElementById('lbp').onclick=()=>step(-1);
+document.getElementById('lbn').onclick=()=>step(1);
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.tagName==='FIGURE')close()});
+lbi.addEventListener('click',()=>{if(isPl(seq[cur]))lb.classList.toggle('zoom')});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(countUp);io.unobserve(e.target)}}),{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+const watch=()=>document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+watch();new MutationObserver(watch).observe(grid,{childList:true});
+if(rm)document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+const pw=document.getElementById('pw'),pimg=pw.querySelector('img'),nav=document.querySelector('.nav');
+let tk=false;
+const onScroll=()=>{tk=false;nav.classList.toggle('sc',scrollY>20);if(rm)return;const r=pw.getBoundingClientRect(),vh=innerHeight;if(r.bottom>0&&r.top<vh){const k=(r.top+r.height/2-vh/2)/vh;pimg.style.transform=`translateY(${(-8+k*-10).toFixed(2)}%)`}};
+addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+let x0=null;lb.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>50)step(dx<0?1:-1);x0=null});
+}
+</script>
+</body>
+</html>
